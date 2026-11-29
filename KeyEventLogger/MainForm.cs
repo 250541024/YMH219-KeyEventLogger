@@ -53,6 +53,7 @@ namespace KeyEventLogger
                 cmbEventType.Items.Add(type);
             cmbEventType.SelectedIndex = 0;
 
+            CreateLogContextMenu();
             UpdateRecordingUi();
             UpdateStatistics();
         }
@@ -362,6 +363,37 @@ namespace KeyEventLogger
             tsslState.Text = on
                 ? "Durum: Kayıt açık (başlangıç " + recorder.StartedAt.Value.ToString("HH:mm:ss") + ")"
                 : "Durum: Kayıt kapalı";
+        }
+
+        /// <summary>
+        /// Olay listesine sağ tık menüsü: listede görünen (filtreye uyan) satırlar panoya kopyalanır.
+        /// Kısayol tuşu yerine menü kullanılır; çünkü bu pencerede basılan her tuş kayda girer.
+        /// </summary>
+        private void CreateLogContextMenu()
+        {
+            var menu = new ContextMenuStrip();
+            var copyItem = new ToolStripMenuItem("Görünen kayıtları kopyala");
+            copyItem.Click += (s, e) => CopyVisibleRecords();
+            menu.Items.Add(copyItem);
+            menu.Opening += (s, e) => copyItem.Enabled = lstLog.Items.Count > 0;
+            menu.Closed += (s, e) => captureBox.Focus();
+            lstLog.ContextMenuStrip = menu;
+        }
+
+        private void CopyVisibleRecords()
+        {
+            var lines = lstLog.Items.Cast<object>().Select(item => item.ToString());
+            try
+            {
+                Clipboard.SetText(string.Join(Environment.NewLine, lines));
+                tsslState.Text = lstLog.Items.Count + " kayıt panoya kopyalandı.";
+            }
+            catch (System.Runtime.InteropServices.ExternalException)
+            {
+                // Pano o an başka bir program tarafından kullanılıyor olabilir
+                MessageBox.Show(this, "Kayıtlar panoya kopyalanamadı. Lütfen tekrar deneyin.", "Kopyala",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
         /// <summary>ListBox satırlarını olay türüne göre renklendirir.</summary>

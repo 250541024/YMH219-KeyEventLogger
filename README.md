@@ -82,6 +82,7 @@ dotnet run --project KeyEventLogger
 ### Ek özellikler
 
 - Olay türüne göre renklendirilmiş liste: KeyDown yeşil, KeyPress mavi, KeyUp gri
+- Listeye sağ tıklayıp **Görünen kayıtları kopyala** ile listede görünen (filtreye uyan) satırlar panoya kopyalanabilir
 - `KeyDown` ile `KeyPress` farkı açıkça görülür: `Shift+1` için KeyDown `1` (kod 49), KeyPress `'!'` olur
 - Türkçe ve anlaşılır tuş adları: `Boşluk`, `Sol Ok`, `Enter`, `(Ctrl+S)` vb.
 - Tab, ok tuşları, Enter gibi normalde form tarafından "yutulan" tuşlar da yakalanır (özel `KeyCaptureBox` kontrolü)
