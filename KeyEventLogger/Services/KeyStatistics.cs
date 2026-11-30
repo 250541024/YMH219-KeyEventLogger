@@ -19,9 +19,18 @@ namespace KeyEventLogger.Services
         public int KeyPressCount { get; }
         public int UniqueKeyCount => keyCounts.Count;
 
+        /// <summary>
+        /// Yazma hızı: ilk ve son tuş basımı (KeyDown) arasındaki sürede dakikada ortalama tuş basımı.
+        /// En az 2 basım ve 1 saniyelik süre yoksa hesaplanamaz (null).
+        /// </summary>
+        public double? KeysPerMinute { get; }
+
         public KeyStatistics(IEnumerable<KeyEventRecord> records)
         {
             if (records == null) throw new ArgumentNullException(nameof(records));
+
+            DateTime? firstKeyDown = null;
+            DateTime lastKeyDown = DateTime.MinValue;
 
             foreach (KeyEventRecord record in records)
             {
@@ -31,6 +40,16 @@ namespace KeyEventLogger.Services
                 KeyPressCount++;
                 keyCounts.TryGetValue(record.KeyName, out int count);
                 keyCounts[record.KeyName] = count + 1;
+
+                if (firstKeyDown == null) firstKeyDown = record.Timestamp;
+                lastKeyDown = record.Timestamp;
+            }
+
+            if (firstKeyDown != null && KeyPressCount >= 2)
+            {
+                double seconds = (lastKeyDown - firstKeyDown.Value).TotalSeconds;
+                if (seconds >= 1)
+                    KeysPerMinute = (KeyPressCount - 1) * 60.0 / seconds; // n basım arasında n-1 aralık var
             }
         }
 

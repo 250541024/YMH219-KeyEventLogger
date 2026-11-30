@@ -76,7 +76,7 @@ dotnet run --project KeyEventLogger
 
 ### İsteğe bağlı geliştirmeler (föyde önerilen)
 
-- **İstatistik:** toplam olay sayısı, toplam tuş basımı, farklı tuş sayısı ve **en sık kullanılan 5 tuş**
+- **İstatistik:** toplam olay sayısı, toplam tuş basımı, farklı tuş sayısı, **yazma hızı** (ilk ve son tuş basımı arasındaki sürede dakikada ortalama tuş basımı) ve **en sık kullanılan 5 tuş**
 - **Tarih/saat aralığına ve olay türüne göre filtreleme:** başlangıç ve bitiş zamanı seçilir, istenirse yalnızca bir olay türü (KeyDown, KeyUp veya KeyPress) gösterilir. Filtre açıkken "Dosyaya Kaydet" görünen kayıtları kaydeder.
 
 ### Ek özellikler

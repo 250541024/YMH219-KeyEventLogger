@@ -41,6 +41,7 @@ namespace KeyEventLogger
             lblTotalEvents = new System.Windows.Forms.Label();
             lblKeyPressCount = new System.Windows.Forms.Label();
             lblUniqueKeys = new System.Windows.Forms.Label();
+            lblTypingSpeed = new System.Windows.Forms.Label();
             lblTopKeysTitle = new System.Windows.Forms.Label();
             lstTopKeys = new System.Windows.Forms.ListBox();
             grpFilter = new System.Windows.Forms.GroupBox();
@@ -241,6 +242,7 @@ namespace KeyEventLogger
             grpStats.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             grpStats.Controls.Add(lstTopKeys);
             grpStats.Controls.Add(lblTopKeysTitle);
+            grpStats.Controls.Add(lblTypingSpeed);
             grpStats.Controls.Add(lblUniqueKeys);
             grpStats.Controls.Add(lblKeyPressCount);
             grpStats.Controls.Add(lblTotalEvents);
@@ -277,6 +279,15 @@ namespace KeyEventLogger
             lblUniqueKeys.Size = new System.Drawing.Size(120, 15);
             lblUniqueKeys.TabIndex = 2;
             lblUniqueKeys.Text = "Farklı tuş sayısı: 0";
+            //
+            // lblTypingSpeed
+            //
+            lblTypingSpeed.AutoSize = true;
+            lblTypingSpeed.Location = new System.Drawing.Point(150, 66);
+            lblTypingSpeed.Name = "lblTypingSpeed";
+            lblTypingSpeed.Size = new System.Drawing.Size(80, 15);
+            lblTypingSpeed.TabIndex = 5;
+            lblTypingSpeed.Text = "Hız: -";
             //
             // lblTopKeysTitle
             //
@@ -497,6 +508,7 @@ namespace KeyEventLogger
         private System.Windows.Forms.Label lblTotalEvents;
         private System.Windows.Forms.Label lblKeyPressCount;
         private System.Windows.Forms.Label lblUniqueKeys;
+        private System.Windows.Forms.Label lblTypingSpeed;
         private System.Windows.Forms.Label lblTopKeysTitle;
         private System.Windows.Forms.ListBox lstTopKeys;
         private System.Windows.Forms.GroupBox grpFilter;

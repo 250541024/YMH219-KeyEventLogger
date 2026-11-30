@@ -333,6 +333,9 @@ namespace KeyEventLogger
             lblTotalEvents.Text = "Toplam olay: " + stats.TotalEvents;
             lblKeyPressCount.Text = "Toplam tuş basımı (KeyDown): " + stats.KeyPressCount;
             lblUniqueKeys.Text = "Farklı tuş sayısı: " + stats.UniqueKeyCount;
+            lblTypingSpeed.Text = stats.KeysPerMinute.HasValue
+                ? "Hız: " + stats.KeysPerMinute.Value.ToString("0") + " tuş/dk"
+                : "Hız: -";
 
             lstTopKeys.BeginUpdate();
             lstTopKeys.Items.Clear();
